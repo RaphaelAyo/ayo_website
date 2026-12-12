@@ -13,7 +13,7 @@ const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let userPaused=false;
 try{userPaused=localStorage.getItem('arm-motion')==='off';}catch{}
 let observer;
-const motionTargets=[...new Set(document.querySelectorAll('.featured .feature-grid > *, #about .split > *, #music .wrap > .eyebrow, #music h2, #music .lead, .release, .playlist, #videos .split > *, #phmc .phmc-copy > *, #gallery .wrap > .eyebrow, #gallery h2, #gallery .wrap > p, .gallery-grid figure, #events .wrap > *, #contact .split > *'))];
+const motionTargets=[...new Set(document.querySelectorAll('.featured .feature-grid > *, #about .split > *, #music .wrap > .eyebrow, #music h2, #music .lead, .release, .playlist, #videos .section-heading, .film-card, #phmc .phmc-copy > *, #gallery .wrap > .eyebrow, #gallery h2, #gallery .wrap > p, .gallery-grid figure, #events .wrap > *, #contact .split > *'))];
 function applyMotion(initial=false){
   const off=preference.matches||userPaused;
   root.classList.toggle('motion-off',off);
@@ -58,3 +58,15 @@ function requestScroll(){if(!ticking){ticking=true;requestAnimationFrame(updateS
 window.addEventListener('scroll',requestScroll,{passive:true});
 window.addEventListener('resize',requestScroll,{passive:true});
 updateScroll();
+
+document.querySelectorAll('.external-art img').forEach(img=>{const ready=()=>{if(img.naturalWidth)img.parentElement.classList.add('loaded');};img.addEventListener('load',ready);if(img.complete)ready();});
+const frames=[...document.querySelectorAll('.hero-frame')], captions=['Live worship · PHMC 2026','On the worship stage','Artist portrait'];let current=0;
+function showSlide(index){current=(index+frames.length)%frames.length;frames.forEach((f,i)=>f.classList.toggle('active',i===current));document.querySelector('#slide-counter').textContent=String(current+1).padStart(2,'0')+' / 03';document.querySelector('#slide-caption').textContent=captions[current];}
+document.querySelector('#hero-controls').hidden=false;document.querySelectorAll('[data-slide]').forEach(btn=>btn.addEventListener('click',()=>showSlide(current+Number(btn.dataset.slide))));
+const media=document.querySelector('#media-dialog'),mediaContent=document.querySelector('#media-content'),mediaTitle=document.querySelector('#media-title'),mediaBottom=media.querySelector('.media-bottom'),gallery=[...document.querySelectorAll('[data-gallery]')];let galleryIndex=0,returnFocus;
+function showGallery(index){galleryIndex=(index+gallery.length)%gallery.length;const a=gallery[galleryIndex],img=new Image();img.src=a.href;img.alt=a.querySelector('img').alt;mediaContent.replaceChildren(img);mediaTitle.textContent=img.alt;document.querySelector('#media-caption').textContent=(galleryIndex+1)+' / '+gallery.length;mediaBottom.hidden=false;}
+if(typeof media.showModal==='function'){
+gallery.forEach((a,i)=>a.addEventListener('click',event=>{event.preventDefault();returnFocus=a;showGallery(i);media.showModal();}));
+document.querySelectorAll('[data-video]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();returnFocus=a;mediaTitle.textContent=a.dataset.title;const iframe=document.createElement('iframe');iframe.src='https://www.youtube-nocookie.com/embed/'+a.dataset.video+'?autoplay=1';iframe.title=a.dataset.title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;mediaContent.replaceChildren(iframe);const link=document.createElement('a');link.href=a.href;link.textContent='Open on YouTube ↗';link.className='text-link';mediaContent.append(link);mediaBottom.hidden=true;media.showModal();}));
+media.querySelector('[data-close-media]').addEventListener('click',()=>media.close());media.querySelectorAll('[data-gallery-step]').forEach(btn=>btn.addEventListener('click',()=>showGallery(galleryIndex+Number(btn.dataset.galleryStep))));
+media.addEventListener('keydown',event=>{if(mediaBottom.hidden)return;if(event.key==='ArrowLeft')showGallery(galleryIndex-1);if(event.key==='ArrowRight')showGallery(galleryIndex+1);});media.addEventListener('close',()=>{mediaContent.replaceChildren();returnFocus?.focus({preventScroll:true});});}
