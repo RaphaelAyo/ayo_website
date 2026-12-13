@@ -22,8 +22,8 @@ window.addEventListener('resize',requestScroll,{passive:true});
 updateScroll();
 
 document.querySelectorAll('.external-art img').forEach(img=>{const ready=()=>{if(img.naturalWidth)img.parentElement.classList.add('loaded');};img.addEventListener('load',ready);if(img.complete)ready();});
-const frames=[...document.querySelectorAll('.hero-frame')], captions=['Live worship · PHMC 2026','On the worship stage','Artist portrait'];let current=0;
-function showSlide(index){current=(index+frames.length)%frames.length;frames.forEach((f,i)=>f.classList.toggle('active',i===current));document.querySelector('#slide-counter').textContent=String(current+1).padStart(2,'0')+' / 03';document.querySelector('#slide-caption').textContent=captions[current];}
+const frames=[...document.querySelectorAll('.hero-frame')], captions=['Live worship · PHMC 2026','Artist portrait'];let current=0;
+function showSlide(index){current=(index+frames.length)%frames.length;frames.forEach((f,i)=>f.classList.toggle('active',i===current));document.querySelector('#slide-counter').textContent=String(current+1).padStart(2,'0')+' / '+String(frames.length).padStart(2,'0');document.querySelector('#slide-caption').textContent=captions[current];}
 document.querySelector('#hero-controls').hidden=false;document.querySelectorAll('[data-slide]').forEach(btn=>btn.addEventListener('click',()=>showSlide(current+Number(btn.dataset.slide))));
 const media=document.querySelector('#media-dialog'),mediaContent=document.querySelector('#media-content'),mediaTitle=document.querySelector('#media-title'),mediaBottom=media.querySelector('.media-bottom'),gallery=[...document.querySelectorAll('[data-gallery]')];let galleryIndex=0,returnFocus;
 function showGallery(index){galleryIndex=(index+gallery.length)%gallery.length;const a=gallery[galleryIndex],img=new Image();img.src=a.href;img.alt=a.querySelector('img').alt;mediaContent.replaceChildren(img);mediaTitle.textContent=img.alt;document.querySelector('#media-caption').textContent=(galleryIndex+1)+' / '+gallery.length;mediaBottom.hidden=false;}
