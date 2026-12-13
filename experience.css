@@ -51,3 +51,6 @@
 
 /* Keep the expanded gallery balanced when four or six photographs are available. */
 @media(min-width:801px){.gallery-grid:has(figure:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-grid:has(figure:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}}.gallery-grid figure img,.concert-gallery figure img{object-position:center 42%}
+
+/* PHMC YouTube channel action */
+.phmc .youtube-follow{display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;white-space:normal;text-align:center}.youtube-follow svg{flex:none;display:block}.youtube-follow .youtube-external{transition:transform .25s var(--ease-out)}@media(hover:hover){.youtube-follow:hover .youtube-external{transform:translate(2px,-2px)}}.motion-off .youtube-follow:hover .youtube-external{transform:none}@media(prefers-reduced-motion:reduce){.youtube-follow .youtube-external{transition:none}.youtube-follow:hover .youtube-external{transform:none}}
