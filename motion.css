@@ -1,0 +1,33 @@
+/* V5: shared motion system, no third-party runtime dependency */
+:root{--motion-ease:cubic-bezier(.16,1,.3,1)}
+/* Decorative gold transition; no text or continuous scrolling. */
+.gold-shimmer-divider{position:relative;isolation:isolate;overflow:hidden;height:clamp(5px,.65vw,10px);background:linear-gradient(90deg,#8b6938 0%,#b39156 18%,#e1c28a 49%,#b39156 80%,#8b6938 100%);box-shadow:inset 0 1px 0 #f6dda760,inset 0 -1px 0 #674c3333}
+.gold-shimmer-divider::after{content:"";position:absolute;inset:0;width:36%;background:linear-gradient(105deg,transparent 10%,#fff2ce8c 49%,transparent 90%);transform:translateX(-110%);pointer-events:none}
+.motion-on .gold-shimmer-divider::after{animation:gold-sweep 3.8s cubic-bezier(.3,.15,.45,1) .45s 1 both}
+@keyframes gold-sweep{0%{transform:translateX(-110%);opacity:0}15%{opacity:.8}80%{opacity:.8}100%{transform:translateX(390%);opacity:0}}
+.motion-off .gold-shimmer-divider::after{animation:none;opacity:0}
+@media(prefers-reduced-motion:reduce){.gold-shimmer-divider::after{animation:none!important;opacity:0}}
+.editorial-hero,.concert-hero{isolation:isolate}
+.editorial-hero::before,.concert-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 78% 12%,#f2d79b20,transparent 50%);mix-blend-mode:screen}
+.hero-stage{transform:translate3d(0,var(--hero-shift,0px),0);inset:-32px 0 -32px}
+.concert-hero-image{transform:translate3d(0,var(--hero-shift,0px),0) scale(1.075)}
+.hero-frame{transition:opacity 1.15s var(--motion-ease)}
+.hero-frame.active img{transform:scale(1)}
+.hero-copy,.concert-hero-copy{position:relative;z-index:1}
+.hero-bottom{position:relative;z-index:2}
+.motion-on .hero-frame.active img{animation:arm-drift 7s var(--motion-ease) both}
+@keyframes arm-drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.motion-on .concert-hero-copy h1{animation:arm-rise 1s .14s var(--motion-ease) both}
+.motion-on .concert-hero-copy .lead{animation:arm-rise .9s .32s var(--motion-ease) both}
+.motion-on .concert-hero-copy .actions{animation:arm-rise .9s .47s var(--motion-ease) both}
+.motion-on .hero-mission{animation:arm-rise .9s .45s var(--motion-ease) both}
+.section-heading,.concert-lineup{position:relative}
+.light .section-index::after{background:#96723e}
+.film-poster .play,.gallery-image span,.concert-gallery a span{transition:transform .35s var(--motion-ease),background .3s}
+@media(hover:hover){.film-poster:hover .play{transform:scale(1.13);background:#171915aa}.gallery-image:hover span,.concert-gallery a:hover span{transform:rotate(-10deg) scale(1.08)}}
+.motion-on .motion-entrance{will-change:transform,opacity}
+.event-motion-toggle{color:var(--gold);margin-top:8px}
+.motion-off .hero-stage,.motion-off .concert-hero-image{transform:none}
+.motion-off .film-poster:hover .play,.motion-off .gallery-image:hover span,.motion-off .concert-gallery a:hover span{transform:none}
+@media(max-width:800px){.hero-stage{inset:0}.concert-hero-image{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-stage,.concert-hero-image{transform:none!important}.film-poster:hover .play,.gallery-image:hover span,.concert-gallery a:hover span{transform:none}}

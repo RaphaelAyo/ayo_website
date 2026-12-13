@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "artist": "Ayo Raphael",
+  "website": "https://ayoraphaelmusic.ca/",
+  "profiles": {
+    "youtube": "https://www.youtube.com/@ayoraphaelmusic",
+    "instagram": "https://www.instagram.com/ayoraphaelmusic",
+    "facebook": "https://www.facebook.com/ayoraphaelmusic/"
+  },
+  "pages": [
+    {
+      "id": "home",
+      "type": "artist",
+      "title": "Ayo Raphael",
+      "url": "https://ayoraphaelmusic.ca/"
+    },
+    {
+      "id": "halleluyah",
+      "type": "music",
+      "title": "Halleluyah",
+      "url": "https://ayoraphaelmusic.ca/halleluyah.html",
+      "release_date": "2026-08-28",
+      "youtube": "https://www.youtube.com/watch?v=Q_uAvUYshvU",
+      "streaming": "https://ffm.to/hallelujah-drzs"
+    },
+    {
+      "id": "exalted",
+      "type": "music",
+      "title": "Exalted",
+      "url": "https://ayoraphaelmusic.ca/exalted.html",
+      "release_date": "2024-03-02",
+      "youtube": "https://www.youtube.com/watch?v=LNkZisL_tWI",
+      "streaming": "https://ffm.to/exalted-ymog"
+    },
+    {
+      "id": "no-other-god-like-you",
+      "type": "music",
+      "title": "No Other God Like You",
+      "url": "https://ayoraphaelmusic.ca/no-other-god-like-you.html",
+      "release_date": "2024-08-30",
+      "youtube": "https://www.youtube.com/watch?v=b6gZOA1HlDw",
+      "streaming": "https://ffm.to/no-other-god-like-you"
+    },
+    {
+      "id": "phmc-2026",
+      "type": "event_archive",
+      "title": "Praise His Majesty Concert 2026",
+      "url": "https://ayoraphaelmusic.ca/event.html",
+      "event_date": "2026-10-03"
+    },
+    {
+      "id": "phmc-live",
+      "type": "live_recording",
+      "title": "PHMC 2026 Live Recording",
+      "url": "https://ayoraphaelmusic.ca/phmc-live.html",
+      "youtube": "https://www.youtube.com/watch?v=CZnW1tyFah8"
+    }
+  ],
+  "contact": {
+    "url": "https://ayoraphaelmusic.ca/#contact"
+  }
+}
