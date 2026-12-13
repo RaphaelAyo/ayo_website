@@ -1,0 +1,29 @@
+/* V5: shared motion system, no third-party runtime dependency */
+:root{--motion-ease:cubic-bezier(.16,1,.3,1)}
+.kinetic-band{overflow:hidden;background:#d9b67a;color:#191b16;padding:15px 0;border-block:1px solid #b39259;line-height:1.15}
+.kinetic-track{display:flex;gap:25px;align-items:center;width:max-content;transform:translate3d(var(--band-offset,0px),0,0);font-family:var(--sans);font-size:clamp(19px,3.3vw,43px);font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.kinetic-track span{display:inline-flex;gap:25px;align-items:center}.kinetic-track b{font-size:.65em;font-weight:500}
+.editorial-hero,.concert-hero{isolation:isolate}
+.editorial-hero::before,.concert-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 78% 12%,#f2d79b20,transparent 50%);mix-blend-mode:screen}
+.hero-stage{transform:translate3d(0,var(--hero-shift,0px),0);inset:-32px 0 -32px}
+.concert-hero-image{transform:translate3d(0,var(--hero-shift,0px),0) scale(1.075)}
+.hero-frame{transition:opacity 1.15s var(--motion-ease)}
+.hero-frame.active img{transform:scale(1)}
+.hero-copy,.concert-hero-copy{position:relative;z-index:1}
+.hero-bottom{position:relative;z-index:2}
+.motion-on .hero-frame.active img{animation:arm-drift 7s var(--motion-ease) both}
+@keyframes arm-drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.motion-on .concert-hero-copy h1{animation:arm-rise 1s .14s var(--motion-ease) both}
+.motion-on .concert-hero-copy .lead{animation:arm-rise .9s .32s var(--motion-ease) both}
+.motion-on .concert-hero-copy .actions{animation:arm-rise .9s .47s var(--motion-ease) both}
+.motion-on .hero-mission{animation:arm-rise .9s .45s var(--motion-ease) both}
+.section-heading,.concert-lineup{position:relative}
+.light .section-index::after{background:#96723e}
+.film-poster .play,.gallery-image span,.concert-gallery a span{transition:transform .35s var(--motion-ease),background .3s}
+@media(hover:hover){.film-poster:hover .play{transform:scale(1.13);background:#171915aa}.gallery-image:hover span,.concert-gallery a:hover span{transform:rotate(-10deg) scale(1.08)}}
+.motion-on .motion-entrance{will-change:transform,opacity}
+.event-motion-toggle{color:var(--gold);margin-top:8px}
+.motion-off .hero-stage,.motion-off .concert-hero-image,.motion-off .kinetic-track{transform:none}
+.motion-off .film-poster:hover .play,.motion-off .gallery-image:hover span,.motion-off .concert-gallery a:hover span{transform:none}
+@media(max-width:800px){.hero-stage{inset:0}.concert-hero-image{transform:none}.kinetic-track,.kinetic-track span{gap:16px}.kinetic-band{padding:12px 0}}
+@media(prefers-reduced-motion:reduce){.hero-stage,.concert-hero-image,.kinetic-track{transform:none!important}.film-poster:hover .play,.gallery-image:hover span,.concert-gallery a:hover span{transform:none}}
