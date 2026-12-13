@@ -74,3 +74,14 @@ html.motion-off{scroll-behavior:auto}
 .footer-inner>*,.hero-bottom>*,.hero-tools>*{min-width:0}
 .footer nav{row-gap:10px}
 @media(max-width:480px){.footer-inner{align-items:flex-start;flex-direction:column;gap:18px}.footer nav{gap:10px 18px}.footer p{margin-top:4px}.hero-tools{justify-content:flex-start}.hero-bottom{row-gap:8px}.contact form .button{white-space:normal}}
+
+/* Footer: accessible platform icons, local inline SVG, no icon-font request. */
+.footer .social-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.footer .social-links .social-icon{--social-brand:#d9b67a;--social-cutout:#171a16;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid #d9b67a48;border-radius:50%;color:#e4c792;background:transparent;line-height:1;transition:color .25s,background .25s,border-color .25s,box-shadow .3s,transform .3s var(--ease-cinema)}
+.footer .social-icon svg{display:block;flex:none;width:21px;height:21px}
+.footer .social-instagram{--social-brand:#e95b91}.footer .social-facebook{--social-brand:#1877f2}.footer .social-youtube{--social-brand:#ff3030}.footer .social-spotify{--social-brand:#1ed760}
+@media(hover:hover){.footer .social-links .social-icon:hover{transform:translateY(-4px);color:var(--social-brand);background:#ffffff0b;border-color:var(--social-brand);box-shadow:0 7px 20px #0005}}
+.footer .social-links .social-icon:focus-visible{color:var(--social-brand);border-color:var(--social-brand);outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:480px){.footer .social-links{justify-content:flex-start;gap:12px}}
+.motion-off .footer .social-links .social-icon:hover{transform:none}
+@media(prefers-reduced-motion:reduce){.footer .social-links .social-icon{transition:none}.footer .social-links .social-icon:hover{transform:none}}
