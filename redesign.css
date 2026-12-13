@@ -85,3 +85,9 @@ html.motion-off{scroll-behavior:auto}
 @media(max-width:480px){.footer .social-links{justify-content:flex-start;gap:12px}}
 .motion-off .footer .social-links .social-icon:hover{transform:none}
 @media(prefers-reduced-motion:reduce){.footer .social-links .social-icon{transition:none}.footer .social-links .social-icon:hover{transform:none}}
+
+/* TikTok: shared footer icon with signature two-tone hover. */
+.footer .social-tiktok{--social-brand:#25f4ee}
+@media(hover:hover){.footer .social-links .social-tiktok:hover svg{filter:drop-shadow(1.5px 1px 0 #fe2c55)}}
+.footer .social-links .social-tiktok:focus-visible svg{filter:drop-shadow(1.5px 1px 0 #fe2c55)}
+@media(max-width:360px){.footer .social-links{gap:9px}}
