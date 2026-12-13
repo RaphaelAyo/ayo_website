@@ -4,7 +4,7 @@
  let paused=false;try{paused=localStorage.getItem('arm-motion')==='off'}catch{}
  let observer,raf=0,sliderTimer=0;
  const activeAnimations=new Set(),seen=new WeakSet();
- const hero=document.querySelector('.editorial-hero,.concert-hero'),track=document.querySelector('.kinetic-track');
+ const hero=document.querySelector('.editorial-hero,.concert-hero');
  const targets=[...new Set(document.querySelectorAll('.featured .feature-grid > *, #about .split > *, #music .wrap > .eyebrow, #music h2, #music .lead, .release, .playlist, .section-heading, .film-card, .phmc-copy > *, #gallery .wrap > .eyebrow, #gallery h2, #gallery .wrap > p, .gallery-grid figure, #events .wrap > *, #contact .split > *, .scripture-band blockquote, #thank-you .split > *, #details .wrap > .eyebrow, #details h2, .concert-facts > div, .concert-lineup > *, #moments .wrap > .eyebrow, #moments h2, .concert-gallery figure, #recordings .wrap > *, .concert-invite .wrap > *'))];
  const enabled=()=>!paused&&!mq.matches;
  function animate(el,i){
@@ -21,7 +21,7 @@
    raf=0;
    if(!enabled())return;
    if(hero&&innerWidth>800){const rect=hero.getBoundingClientRect();hero.style.setProperty('--hero-shift',Math.max(-28,Math.min(28,-rect.top*.07))+'px');}
-   if(track){const rect=track.parentElement.getBoundingClientRect();track.style.setProperty('--band-offset',(-Math.max(0,Math.min(240,(innerHeight-rect.top)*.15)))+'px');}
+
  }
  function schedule(){if(!raf&&enabled())raf=requestAnimationFrame(onScroll)}
  function apply(){
@@ -30,7 +30,7 @@
    if(observer)observer.disconnect();
    activeAnimations.forEach(a=>a.cancel());activeAnimations.clear();
    clearInterval(sliderTimer);
-   if(!enabled()){hero?.style.removeProperty('--hero-shift');track?.style.removeProperty('--band-offset');return;}
+   if(!enabled()){hero?.style.removeProperty('--hero-shift');return;}
    if('IntersectionObserver'in window){
      observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){animate(entry.target,targets.indexOf(entry.target));observer.unobserve(entry.target)}}),{threshold:.12});
      targets.forEach(el=>{if(!seen.has(el))observer.observe(el)});
