@@ -54,3 +54,15 @@
 
 /* PHMC YouTube channel action */
 .phmc .youtube-follow{display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;white-space:normal;text-align:center}.youtube-follow svg{flex:none;display:block}.youtube-follow .youtube-external{transition:transform .25s var(--ease-out)}@media(hover:hover){.youtube-follow:hover .youtube-external{transform:translate(2px,-2px)}}.motion-off .youtube-follow:hover .youtube-external{transform:none}@media(prefers-reduced-motion:reduce){.youtube-follow .youtube-external{transition:none}.youtube-follow:hover .youtube-external{transform:none}}
+
+/* Discography: make the entire cover an accessible playback target. */
+.release .release-cover{display:block;position:relative;isolation:isolate;margin-bottom:20px;text-decoration:none;color:#fff;max-width:100%}
+.release-cover .album{margin:0;aspect-ratio:1}
+.release-cover .cover-play{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(52px,5vw,70px);height:clamp(52px,5vw,70px);border:1px solid #ffffffc9;border-radius:50%;background:#10120e80;color:white;box-shadow:0 5px 24px #0003;transition:background .3s,border-color .3s,transform .3s var(--ease-cinema),color .3s;pointer-events:none}
+.cover-play svg{display:block;width:24px;height:24px}
+.release-cover::after{content:"";position:absolute;inset:0;z-index:1;background:#000;opacity:0;transition:opacity .3s;pointer-events:none}
+@media(hover:hover){.release-cover:hover::after{opacity:.22}.release-cover:hover .cover-play{background:var(--gold);border-color:var(--gold);color:#171915;transform:translate(-50%,-50%) scale(1.1)}}
+.release-cover:focus-visible{outline:3px solid var(--gold);outline-offset:5px}.release-cover:focus-visible .cover-play{background:var(--gold);color:#171915;border-color:var(--gold)}
+.release-actions{margin-top:4px;gap:0}.release-actions .text-link{padding:5px 0}
+.motion-off .release-cover:hover .cover-play{transform:translate(-50%,-50%)}
+@media(prefers-reduced-motion:reduce){.release-cover:hover .cover-play{transform:translate(-50%,-50%)}}
