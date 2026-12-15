@@ -1,0 +1,7 @@
+# Website enquiry form
+
+The homepage posts name, email and message to FormSubmit (formsubmit.co) for delivery to info@ayoraphaelmusic.ca. No SMTP credentials or private inbox addresses are in the repository. The default CAPTCHA and a honeypot remain enabled. Direct mailto contact is retained as a fallback.
+
+**Activation and acceptance test:** after GitHub Pages deploys, submit a clearly labelled TEST enquiry through the live form, complete any CAPTCHA, and check the inbox (including spam) to which info@ayoraphaelmusic.ca is routed. Confirm the FormSubmit activation email if received. Submit a second TEST enquiry and confirm actual delivery and Reply-To behaviour before considering the form operational. Do not assume the redirect confirms inbox delivery. If activation or delivery fails, keep using the direct email address and revert the form change if needed. Never share verification links or email credentials in GitHub. FormSubmit is a third-party processor; review its privacy terms before collecting sensitive information. No new paid subscription is required for its basic service.
+
+Longer-term alternative: Cloudflare Email Service/Workers with a verified destination and Turnstile, or an authenticated production intake service. Do not expose the local n8n instance publicly just for this form.
