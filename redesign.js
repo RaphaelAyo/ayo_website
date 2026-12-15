@@ -4,46 +4,7 @@ menu.hidden=false;menu.addEventListener('click',()=>{const open=nav.classList.to
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();}});
 document.querySelector('#year').textContent=new Date().getFullYear();
-function bookingOutcome(ok,data){
-  const msg=String(data?.message??"");
-  if(/activat|not confirmed|confirm your|verification email/i.test(msg))return "activation";
-  if(/captcha|spam|blocked|invalid|error|failed|limit|reject|denied|not sent|not allowed/i.test(msg))return "rejected";
-  return ok&&(data?.success===true||data?.success==="true")?"accepted":"rejected";
-}
-const bookingForm=document.querySelector('#booking');
-if(bookingForm){
-  const button=bookingForm.querySelector('button[type="submit"]'),label=document.querySelector('#booking-button-label'),spinner=bookingForm.querySelector('.booking-spinner'),arrow=bookingForm.querySelector('.booking-arrow'),feedback=document.querySelector('#booking-feedback'),heading=document.querySelector('#booking-status-title'),status=document.querySelector('#booking-status'),announcement=document.querySelector('#booking-announcement');
-  let sending=false;
-  function showBookingFeedback(state,title,message){
-    feedback.hidden=false;feedback.dataset.state=state;heading.textContent=title;status.textContent=message;announcement.textContent=title+' '+message;
-  }
-  bookingForm.addEventListener('submit',async e=>{
-    e.preventDefault();
-    if(sending||!bookingForm.reportValidity())return;
-    const formData=new FormData(bookingForm),payload=Object.fromEntries(formData.entries());
-    if(String(payload._honey||'').trim()){showBookingFeedback('error','Unable to send','Please use the email address on this page to contact us directly.');return;}
-    sending=true;button.disabled=true;bookingForm.setAttribute('aria-busy','true');label.textContent='Sending…';spinner.hidden=false;arrow.hidden=true;
-    showBookingFeedback('pending','Sending your message…','Please keep this page open.');
-    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
-    try{
-      const response=await fetch('https://formsubmit.co/ajax/info@ayoraphaelmusic.ca',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:controller.signal,credentials:'omit'});
-      const result=await response.json();
-      const outcome=bookingOutcome(response.ok,result);
-      if(outcome==='accepted'){
-        bookingForm.reset();
-        showBookingFeedback('success','✓ Message submitted successfully','Thank you for contacting Ayo Raphael. Your message has been accepted for email delivery to info@ayoraphaelmusic.ca. We will be in touch.');
-      }else if(outcome==='activation'){
-        showBookingFeedback('error','Email service awaiting activation','We cannot confirm email delivery yet. Please contact info@ayoraphaelmusic.ca directly.');
-      }else{
-        showBookingFeedback('error','Message not confirmed','The email service did not confirm your submission. Your details are still here. Please try again or email info@ayoraphaelmusic.ca directly.');
-      }
-    }catch(err){
-      showBookingFeedback('error','Unable to confirm submission','Your details have been retained. Please check your connection or contact info@ayoraphaelmusic.ca directly. If you retry, a duplicate message may be received.');
-    }finally{
-      clearTimeout(timeout);sending=false;button.disabled=false;bookingForm.removeAttribute('aria-busy');label.textContent='Send message';spinner.hidden=true;arrow.hidden=false;
-    }
-  });
-}
+document.querySelector('#booking').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const body='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('details');window.location.href='mailto:info@ayoraphaelmusic.ca?subject='+encodeURIComponent('Ministry invitation / enquiry')+'&body='+encodeURIComponent(body);});
 fetch('content/photos.json').then(r=>{if(!r.ok)throw new Error('No photo manifest');return r.json();}).then(photos=>{document.querySelectorAll('[data-photo]').forEach(slot=>{const item=photos[slot.dataset.photo];if(!item||typeof item.src!=='string'||!/^assets\/[a-zA-Z0-9_./-]+\.(webp|jpg|jpeg|png)$/i.test(item.src)||item.src.includes('..'))return;const image=document.createElement('img');image.alt=typeof item.alt==='string'?item.alt:'';image.decoding='async';if(slot.dataset.photo==='hero')image.fetchPriority='high';else image.loading='lazy';image.addEventListener('load',()=>slot.classList.add('loaded'));image.addEventListener('error',()=>image.remove());slot.append(image);image.src=item.src;});}).catch(()=>{});
 
 const header=document.querySelector('.header'),progress=document.querySelector('.reading-progress span');
